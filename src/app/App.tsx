@@ -1,11 +1,14 @@
-import "./App.css";
 import { useMemo, useState } from "react";
-import { createInitialTreeState } from "./TreeComponents/initialState";
-import { TreeStoreProvider } from "./TreeComponents/TreeStoreContext";
-import { createTreeStore, useTreeSelector } from "./TreeComponents/store";
-import { TreeView } from "./TreeComponents/components/TreeView";
-import { useTreeStore } from "./TreeComponents/TreeStoreContext";
-import type { NodeId } from "./TreeComponents/types";
+import "./styles/app.css";
+import {
+  TreeStoreProvider,
+  TreeView,
+  createInitialTreeState,
+  createTreeStore,
+  useTreeSelector,
+  useTreeStore,
+  type NodeId,
+} from "../features/tree";
 
 export const App = () => {
   const store = useMemo(() => createTreeStore(createInitialTreeState), []);

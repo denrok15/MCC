@@ -1,6 +1,6 @@
 import { memo, useCallback } from "react";
-import { useTreeSelector } from "../store";
-import { useTreeStore } from "../TreeStoreContext";
+import { useTreeSelector } from "../model/store";
+import { useTreeStore } from "../model/TreeStoreContext";
 import { TreeNodeView } from "./TreeNodeView";
 
 export const TreeView = memo(function TreeView() {

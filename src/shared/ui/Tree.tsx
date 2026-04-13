@@ -1,5 +1,5 @@
-import "./App.css";
-import { Fragment } from "react/jsx-runtime";
+import { Fragment } from "react";
+
 interface TreeNode {
   name: string;
   id: number;

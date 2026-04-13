@@ -1,7 +1,7 @@
 import { memo, useCallback } from "react";
-import type { NodeId } from "../types";
-import { useIsNodeSelected, useTreeNode } from "../store";
-import { useTreeStore } from "../TreeStoreContext";
+import type { NodeId } from "../model/types";
+import { useIsNodeSelected, useTreeNode } from "../model/store";
+import { useTreeStore } from "../model/TreeStoreContext";
 
 export const TreeNodeView = memo(function TreeNodeView({
   id,
@@ -37,4 +37,3 @@ export const TreeNodeView = memo(function TreeNodeView({
     </div>
   );
 });
-
