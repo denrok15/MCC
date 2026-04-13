@@ -1,0 +1,8 @@
+:root {
+  --tree-primary: rgb(35, 183, 27);
+  --tree-primary-70: rgba(35, 183, 27, 0.7);
+  --tree-primary-80: rgba(35, 183, 27, 0.8);
+  --tree-primary-85: rgba(35, 183, 27, 0.85);
+  --tree-primary-06: rgba(35, 183, 27, 0.06);
+  --tree-border: rgba(35, 183, 27, 0.6);
+}

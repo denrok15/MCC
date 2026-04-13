@@ -1,11 +1,11 @@
 import "./App.css";
 import { useMemo, useState } from "react";
-import { createInitialTreeState } from "./tree/initialState";
-import { TreeStoreProvider } from "./tree/TreeStoreContext";
-import { createTreeStore, useTreeSelector } from "./tree/store";
-import { TreeView } from "./tree/components/TreeView";
-import { useTreeStore } from "./tree/TreeStoreContext";
-import type { NodeId } from "./tree/types";
+import { createInitialTreeState } from "./TreeComponents/initialState";
+import { TreeStoreProvider } from "./TreeComponents/TreeStoreContext";
+import { createTreeStore, useTreeSelector } from "./TreeComponents/store";
+import { TreeView } from "./TreeComponents/components/TreeView";
+import { useTreeStore } from "./TreeComponents/TreeStoreContext";
+import type { NodeId } from "./TreeComponents/types";
 
 export const App = () => {
   const store = useMemo(() => createTreeStore(createInitialTreeState), []);
@@ -30,11 +30,16 @@ const TreeApp = () => {
   const commitRename = () => {
     if (!selectedNode) return;
     const next = draftName.trim();
-    store.actions.renameNode(selectedNode.id, next.length > 0 ? next : selectedNode.name);
+    store.actions.renameNode(
+      selectedNode.id,
+      next.length > 0 ? next : selectedNode.name,
+    );
     setEditingId(null);
   };
 
-  const onBackgroundPointerDownCapture = (e: React.PointerEvent<HTMLDivElement>) => {
+  const onBackgroundPointerDownCapture = (
+    e: React.PointerEvent<HTMLDivElement>,
+  ) => {
     const target = e.target as HTMLElement | null;
     if (!target) return;
 
@@ -85,7 +90,11 @@ const TreeApp = () => {
                     }}
                   />
                 </label>
-                {isEditing && <div className="editHint">Enter/Done — save, Esc — cancel</div>}
+                {isEditing && (
+                  <div className="editHint">
+                    Enter/Done — save, Esc — cancel
+                  </div>
+                )}
               </>
             ) : (
               <div className="panelHint">Click a node to edit</div>
@@ -119,7 +128,9 @@ const TreeApp = () => {
           </button>
           <button
             className="button"
-            onClick={() => selectedNode && store.actions.removeNode(selectedNode.id)}
+            onClick={() =>
+              selectedNode && store.actions.removeNode(selectedNode.id)
+            }
             disabled={!selectedNode}
             type="button"
           >
